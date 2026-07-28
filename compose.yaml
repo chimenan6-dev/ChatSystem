@@ -3,7 +3,7 @@ services:
     container_name: laravel-container
     build:
       context: .
-      dockerfile: docker/laravel/Dockerfile
+      dockerfile: ./docker/laravel/Dockerfile
     working_dir: /var/www/html
     volumes:
       - ./laravel-app:/var/www/html
@@ -19,7 +19,7 @@ services:
     container_name: vuejs-container
     build:
       context: .
-      dockerfile: docker/vuejs/Dockerfile
+      dockerfile: ./docker/vuejs/Dockerfile
     working_dir: /app
     volumes:
       - ./vuejs-app:/app

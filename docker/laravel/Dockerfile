@@ -16,9 +16,10 @@ RUN apt-get update && apt-get install -y \
     && docker-php-ext-install pdo_mysql mbstring bcmath gd zip pcntl \
     && rm -rf /var/lib/apt/lists/*
 
-COPY docker/laravel/*.sh /usr/local/bin/
 
 COPY --from=composer:2.9 /usr/bin/composer /usr/bin/composer
+
+COPY docker/laravel/*.sh /usr/local/bin/
 
 COPY laravel-app /var/www/html
 
